@@ -134,6 +134,7 @@
       }
       track('checkout_view');
       let completed = false;
+      const sent = {};
       const FUNNEL = { 'checkout.loaded': 'checkout_loaded', 'checkout.payment.initiated': 'payment_started', 'checkout.completed': 'completed', 'checkout.error': 'error' };
 
       try {
@@ -142,7 +143,8 @@
             token: PADDLE_CLIENT_TOKEN,
             eventCallback: (ev) => {
               if (!ev) return;
-              if (FUNNEL[ev.name]) track(FUNNEL[ev.name]);
+              // Paddle repite checkout.loaded al cambiar de paso o aplicar un cupón: contar cada evento una vez por visita
+              if (FUNNEL[ev.name] && !sent[ev.name]) { sent[ev.name] = true; track(FUNNEL[ev.name]); }
               if (ev.name === 'checkout.completed') completed = true;
               if (ev.name === 'checkout.closed' && !completed) track('closed');
               if (ev.name === 'checkout.error') {
