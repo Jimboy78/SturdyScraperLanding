@@ -51,8 +51,8 @@
     <link rel="icon" href="./favicon.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <script>document.documentElement.classList.add("js")</script>
-    <link rel="preload" href="/styles.css?v=20261203a" as="style" />
-    <link rel="stylesheet" href="/styles.css?v=20261203a" />
+    <link rel="preload" href="/styles.css?v=20261203c" as="style" />
+    <link rel="stylesheet" href="/styles.css?v=20261203c" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -64,7 +64,7 @@
         "downloadUrl": "https://chromewebstore.google.com/detail/acpobeocodokdmfgbgakpmpabbhoekan",
         "screenshot": ["https://sturdyscraper.com/img/detectar-elementos-1280.webp", "https://sturdyscraper.com/img/elegir-campos-1280.webp", "https://sturdyscraper.com/img/paginacion-1280.webp", "https://sturdyscraper.com/img/export-1280.webp"],
         "operatingSystem": "Chrome",
-        "description": "Web scraper no-code para Chrome con paginación dinámica, export streaming y alertas de selector roto.",
+        "description": "Web scraper no-code para Chrome con paginación dinámica, export directo a disco y alertas de selector roto.",
         "offers": [
           {
             "@type": "Offer",
@@ -107,7 +107,7 @@
       "name": "¿Sirve para sitios con scroll infinito?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sí. La extensión detecta scroll infinito y espera mutaciones reales del DOM, no un delay fijo elegido a mano."
+        "text": "Sí. La extensión detecta el scroll infinito y espera a que la página cargue los resultados nuevos, no un tiempo fijo elegido a mano."
       }
     },
     {
@@ -123,7 +123,7 @@
       "name": "¿Qué pasa si cambia el HTML del sitio?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "El health check compara match rates contra una baseline. Si el selector se rompe, avisa antes de correr o al finalizar el job."
+        "text": "El chequeo de salud compara cuántos elementos encuentra cada selector con la última corrida que salió bien. Si uno se rompe, te avisa antes de correr o al terminar."
       }
     },
     {
@@ -166,16 +166,17 @@
       "@context": "https://schema.org",
       "@type": "VideoObject",
       "name": "Sturdy Scraper: scraper web sin código para Chrome",
-      "description": "Demo de 49 segundos: elegir un elemento, marcar los campos, configurar el botón “Cargar más”, scrapear y exportar a CSV, JSON o NDJSON.",
-      "thumbnailUrl": "https://sturdyscraper.com/video/demo-es.jpg",
+      "description": "Demo de 41 segundos: elegir un elemento, marcar los campos, configurar el botón “Cargar más”, scrapear y exportar a CSV, JSON o NDJSON.",
+      "thumbnailUrl": "https://sturdyscraper.com/video/demo-es.jpg?v=20261203b",
       "contentUrl": "https://sturdyscraper.com/video/demo-es.mp4",
-      "uploadDate": "2026-09-23",
-      "duration": "PT49S",
+      "uploadDate": "2026-12-03",
+      "duration": "PT41S",
       "inLanguage": "es"
     }
     </script>
   </head>
   <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Saltar al contenido</a>
 
     <header class="site-header" data-scroll-header>
@@ -184,7 +185,7 @@
         <span>Sturdy Scraper</span>
       </a>
       <nav aria-label="Principal">
-        <a href="#features">Features</a>
+        <a href="#features">Funciones</a>
         <a href="#demo">Demo</a>
         <a href="#pricing">Precio</a>
         <a href="#faq">FAQ</a>
@@ -204,17 +205,15 @@
 
         <div class="hero-copy">
           <p class="eyebrow">
-            Chrome extension · alternativa a Web Scraper / Data Miner
+            Extensión de Chrome · alternativa a Web Scraper y Data Miner
           </p>
-          <h1>Convierte páginas complejas en datos limpios en minutos.</h1>
+          <h1>Convertí páginas complejas en datos limpios en minutos.</h1>
           <p class="hero-text">
-            Extrae precios, productos o listados de sitios que cargan contenido
-            dinámicamente con clicks, sin escribir scripts ni perder tiempo con
-            selectores rotos.
+            Sacá precios, productos o listados de sitios que cargan contenido sobre la marcha, solo con clicks: sin escribir código ni pelearte con selectores rotos.
           </p>
           <div class="hero-actions">
             <a class="button primary" href="https://chromewebstore.google.com/detail/acpobeocodokdmfgbgakpmpabbhoekan?hl=es&utm_source=sturdyscraper.com&utm_medium=landing-es" rel="noopener">Agregar a Chrome — gratis</a>
-            <a class="button secondary" href="#demo">Ver demo en 60 segundos</a>
+            <a class="button secondary" href="#try">Probalo sin instalar</a>
           </div>
           <dl class="trust-strip" aria-label="Resumen del producto">
             <div>
@@ -222,12 +221,12 @@
               <dd>filas gratis por scrape</dd>
             </div>
             <div>
-              <dt>5k+</dt>
-              <dd>export streaming</dd>
+              <dt>5.000+</dt>
+              <dd>filas por export sin que se cuelgue (Pro)</dd>
             </div>
             <div>
               <dt>0</dt>
-              <dd>datos enviados a backend</dd>
+              <dd>filas scrapeadas salen de tu navegador</dd>
             </div>
           </dl>
         </div>
@@ -242,287 +241,56 @@
               <div class="url-bar">tecnoshop.example/notebooks</div>
             </div>
             <div class="hero-video">
-                <video data-hero-video muted loop playsinline preload="none" width="960" height="600"
-                  poster="/video/hero-es-poster.webp" aria-label="Sturdy Scraper en una tienda de prueba: un click detecta todos los productos, campos, paginación y export">
-                  <source src="/video/hero-es.mp4" type="video/mp4" />
+                <video data-hero-video muted loop playsinline preload="none" width="1280" height="800"
+                  poster="/video/hero-es-poster.webp?v=20261203b" aria-label="Sturdy Scraper en una tienda de prueba: un click detecta todos los productos, campos, paginación y export">
+                  <source src="/video/hero-es.mp4?v=20261203b" type="video/mp4" />
                 </video>
               </div>
           </div>
         </div>
       </section>
 
-      <section class="logo-row reveal" aria-label="Posicionamiento SEO">
-        <span>Alternativa ligera a Web Scraper</span>
-        <span>Sin delays fragiles</span>
-        <span>Export local</span>
-        <span>Chrome MV3</span>
-      </section>
-
-      <section class="section compact-points">
+      <section id="try" class="section play-section" aria-labelledby="play-h">
         <div class="section-head reveal">
-          <p class="eyebrow">Por qué se prueba en minutos</p>
-          <h2>El flujo es simple: seleccionar, validar y exportar.</h2>
+          <p class="eyebrow">Probalo acá, sin instalar nada</p>
+          <h2 id="play-h">Hacé lo mismo que harías con la extensión.</h2>
+          <p class="section-intro">Una tienda ficticia y un panel simulado: cuatro clicks y te llevás un CSV de verdad.</p>
         </div>
-        <div class="compact-points-grid">
-          <article class="compact-point reveal">
-            <h3>Sin backend ni cuenta</h3>
-            <p>
-              El scraping ocurre en tu navegador, así que empezás sin preparar
-              infraestructura ni depender de un equipo técnico.
-            </p>
-          </article>
-          <article class="compact-point reveal">
-            <h3>Más fiable que un scraper básico</h3>
-            <p>
-              Detecta scroll infinito, cargar más y paginación con espera por
-              cambios reales del DOM, no por delays fijos.
-            </p>
-          </article>
-          <article class="compact-point reveal">
-            <h3>Menos ruido, más CSV útil</h3>
-            <p>
-              Los health checks te avisan antes de exportar tablas vacías o con
-              datos incompletos.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section id="use-cases" class="section">
-        <div class="section-head reveal">
-          <p class="eyebrow">Casos de uso reales</p>
-          <h2>
-            La herramienta que usan quienes necesitan datos sin convertir el
-            trabajo en un proceso técnico.
-          </h2>
-        </div>
-        <div class="use-cases-grid">
-          <article class="use-case-card reveal">
-            <h3>E-commerce</h3>
-            <p>
-              Extrae precios, stock y reviews de tiendas con scroll infinito o
-              paginación dinámica.
-            </p>
-          </article>
-          <article class="use-case-card reveal">
-            <h3>Research y directorios</h3>
-            <p>
-              Organiza catálogos, directorios públicos o listados de referencia
-              en una tabla limpia, sin depender de un flujo complejo.
-            </p>
-          </article>
-          <article class="use-case-card reveal">
-            <h3>Marketplaces y comparadores</h3>
-            <p>
-              Captura ofertas y listados que cambian con filtros, carga
-              progresiva o botones de más resultados.
-            </p>
-          </article>
-          <article class="use-case-card reveal">
-            <h3>Monitoreo de contenido</h3>
-            <p>
-              Sigue publicaciones, productos o reseñas sin perder tiempo con
-              scraping manual o scripts frágiles.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section id="features" class="section">
-        <div class="section-head reveal">
-          <p class="eyebrow">Problemas reales que resuelve</p>
-          <h2>
-            Construida para los tres puntos donde los scrapers comunes fallan.
-          </h2>
-        </div>
-        <div class="feature-grid">
-          <article class="feature-card reveal">
-            <div class="icon">01</div>
-            <h3>Paginación dinámica confiable</h3>
-            <p>
-              Scroll infinito, botones "cargar más" y paginación clásica con detección automática y espera por cambios reales del DOM.
-            </p>
-          </article>
-          <article class="feature-card reveal">
-            <div class="icon">02</div>
-            <h3>Export grande sin crash</h3>
-            <p>
-              Las filas se guardan incrementalmente en IndexedDB y los datasets
-              grandes se escriben por streaming a disco.
-            </p>
-          </article>
-          <article class="feature-card reveal">
-            <div class="icon">03</div>
-            <h3>Alertas de selector roto</h3>
-            <p>
-              Chequeo de salud antes y después del job. Si el sitio cambió, avisa en vez de darte un CSV vacio en silencio.
-            </p>
-          </article>
-          <article class="feature-card reveal">
-            <div class="icon">04</div>
-            <h3>Datos locales por diseño</h3>
-            <p>
-              El scraping ocurre en tu navegador. No hay backend de datos,
-              telemetría de datasets ni una cuenta obligatoria para empezar.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section class="section visual-proof">
-        <div class="visual-proof-grid reveal">
-          <div class="visual-proof-copy">
-            <p class="eyebrow">Más claro que un scraper tradicional</p>
-            <h2>El resultado se ve rápido: seleccionar, revisar y exportar.</h2>
-            <p>
-              La idea no es llenar la página de opciones. El objetivo es que un
-              usuario pueda llegar a un CSV útil con menos pasos, menos duda y
-              menos tiempo perdido con configuraciones frágiles.
-            </p>
-            <ul class="check-list">
-              <li>Selección de elementos con clicks simples</li>
-              <li>Validación visual antes de exportar</li>
-              <li>Soporte para scroll, cargar más y paginación</li>
-            </ul>
+        <div class="play reveal" data-play aria-label="Demo jugable de Sturdy Scraper">
+          <div class="play-store">
+            <div class="play-bar" aria-hidden="true"><span></span><span></span><span></span><div class="play-url">tienda-ficticia.example/ofertas</div></div>
+            <ul class="play-grid" data-play-grid></ul>
+            <div class="play-pager"><button type="button" class="play-next" data-play-next disabled>Página siguiente →</button></div>
           </div>
-          <div class="visual-stack">
-            <div class="mock-screenshot">
-              <div class="screenshot-bar">
-                <span></span><span></span><span></span>
-              </div>
-              <div class="screenshot-body">
-                <div class="screenshot-left">
-                  <div class="mini-card active"></div>
-                  <div class="mini-card"></div>
-                  <div class="mini-card"></div>
-                </div>
-                <div class="screenshot-right">
-                  <div class="metric-pill">5000 filas</div>
-                  <div class="pill-row"></div>
-                  <div class="pill-row short"></div>
-                  <div class="pill-row"></div>
-                </div>
-              </div>
+          <div class="play-panel">
+            <div class="play-panel-top">
+              <strong><img src="/logo-56.webp" alt="" width="18" height="18" /> Sturdy Scraper</strong>
+              <button type="button" class="play-sound" data-play-sound aria-pressed="false">🔇 Activar sonido</button>
             </div>
-            <div class="mini-quote">
-              <strong>Menos tiempo con el setup.</strong>
-              <span>Más foco en revisar resultados y exportar.</span>
+            <ol class="play-steps" data-play-steps><li>Elementos</li><li>Datos</li><li>Páginas</li><li>Listo</li></ol>
+            <p class="play-hint" data-play-hint aria-live="polite"></p>
+            <div class="play-table-wrap"><table class="play-table" data-play-table><thead></thead><tbody></tbody></table></div>
+            <p class="play-count" data-play-count aria-live="polite"></p>
+            <div class="play-actions">
+              <button type="button" class="button primary" data-play-export hidden>Descargar CSV</button>
+              <button type="button" class="button secondary" data-play-reset hidden>Empezar de nuevo</button>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="demo" class="section demo-section">
+      <section id="demo" class="section shots-section">
         <div class="section-head reveal">
-          <p class="eyebrow">Demo visual</p>
-          <h2>Ver cómo funciona la extensión es más fácil que imaginarlo.</h2>
+          <p class="eyebrow">Así funciona</p>
+          <h2>Un click en un producto y la extensión encuentra todos los demás.</h2>
           <p class="section-intro">
-            Mirá cómo una selección simple se convierte en un flujo completo:
-            detectar, configurar, validar y exportar.
-          </p>
-        </div>
-        <div class="timeline reveal">
-          <button class="step active" data-step="0">
-            <span>1</span>
-            Elegí el contenedor repetido
-          </button>
-          <button class="step" data-step="1">
-            <span>2</span>
-            Marcá los campos que querés extraer
-          </button>
-          <button class="step" data-step="2">
-            <span>3</span>
-            Confirmá cómo sigue cargando la página
-          </button>
-          <button class="step" data-step="3">
-            <span>4</span>
-            Revisá y exportá los resultados
-          </button>
-        </div>
-        <div class="demo-board reveal" data-demo-board>
-          <div class="demo-visual">
-            <div class="mock-page">
-              <div class="mock-toolbar">
-                <div class="mock-dots">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="mock-url">products.example.com/laptops</div>
-              </div>
-              <div class="mock-app">
-                <div class="mock-listing">
-                  <div class="mock-card selected">
-                    <div class="card-top">
-                      <strong>Wireless Keyboard</strong>
-                      <span class="chip">✓</span>
-                    </div>
-                    <div class="card-meta">
-                      <span>$59</span>
-                      <span>4.8 ★</span>
-                    </div>
-                  </div>
-                  <div class="mock-card selected">
-                    <div class="card-top">
-                      <strong>USB-C Dock</strong>
-                      <span class="chip">✓</span>
-                    </div>
-                    <div class="card-meta">
-                      <span>$119</span>
-                      <span>4.7 ★</span>
-                    </div>
-                  </div>
-                  <div class="mock-card selected">
-                    <div class="card-top">
-                      <strong>Studio Monitor</strong>
-                      <span class="chip">✓</span>
-                    </div>
-                    <div class="card-meta">
-                      <span>$340</span>
-                      <span>4.6 ★</span>
-                    </div>
-                  </div>
-                  <div class="mock-actions">
-                    <button class="load-more">Cargar más</button>
-                    <span class="mock-hint">3 resultados detectados</span>
-                  </div>
-                </div>
-                <aside class="mock-inspector">
-                  <div class="inspector-pill">Selector activo</div>
-                  <div class="inspector-row large"></div>
-                  <div class="inspector-row"></div>
-                  <div class="inspector-row short"></div>
-                  <div class="inspector-footer">
-                    <span class="status-dot"></span>
-                    <span>Listo para extraer</span>
-                  </div>
-                </aside>
-              </div>
-            </div>
-          </div>
-          <div class="demo-copy">
-            <p class="step-label">Paso <span data-demo-index>1</span> de 4</p>
-            <h3 data-demo-title>Elegí el contenedor repetido</h3>
-            <p data-demo-text>
-              Hacé click sobre una card, fila o item del listado. La extensión
-              detecta que se repite y muestra cuántos elementos similares
-              encontró para usar como contexto del scraper.
-            </p>
-            <div class="demo-badge">Flujo visual paso a paso</div>
-          </div>
-        </div>
-      </section>
-
-      <section id="capturas" class="section shots-section">
-        <div class="section-head reveal">
-          <p class="eyebrow">Capturas reales</p>
-          <h2>Así se ve la extensión funcionando.</h2>
-          <p class="section-intro">
-            Capturas del panel lateral de Chrome scrapeando una tienda de prueba, sin retoques.
+            Grabación y capturas reales del panel lateral de Chrome en una tienda de prueba. En el video, el zoom y la flecha del mouse se agregaron para que se lea mejor.
           </p>
         </div>
         <div class="demo-video reveal">
-          <video controls muted playsinline preload="none" width="1280" height="800"
-            poster="/video/demo-es.jpg" aria-label="Video: Sturdy Scraper extrayendo una tienda de prueba de punta a punta">
-            <source src="/video/demo-es.mp4" type="video/mp4">
+          <video data-autoplay controls muted loop playsinline preload="none" width="1280" height="800"
+            data-poster="/video/demo-es.webp?v=20261203b" aria-label="Video: Sturdy Scraper extrayendo una tienda de prueba de punta a punta">
+            <source src="/video/demo-es.mp4?v=20261203b" type="video/mp4">
           </video>
         </div>
         <div class="shots-grid">
@@ -553,55 +321,48 @@
         </div>
       </section>
 
-
-      <section class="section contrast">
+      <section id="features" class="section">
         <div class="section-head reveal">
-          <p class="eyebrow">Por qué la gente lo prueba</p>
-          <h2>Menos configuración, más señales claras.</h2>
+          <p class="eyebrow">Por qué no se traba</p>
+          <h2>Hecha para los puntos donde fallan los scrapers comunes.</h2>
         </div>
-        <div class="comparison reveal">
-          <div>
-            <h3>Scrapers tradicionales</h3>
-            <ul class="bad-list">
-              <li>Esperas fijas que fallan con JavaScript lento.</li>
-              <li>Export que se congela con datasets grandes.</li>
-              <li>Selectores rotos que producen tablas vacías.</li>
-              <li>Precios o límites que aparecen tarde.</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Sturdy Scraper</h3>
-            <ul class="good-list">
-              <li>Espera cambios reales con observers y timeouts.</li>
-              <li>Persiste mientras scrapea y exporta por chunks.</li>
-              <li>Health checks antes y después de correr.</li>
-              <li>Free tier claro: 200 filas por scrape.</li>
-            </ul>
-          </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <div class="icon">01</div>
+            <h3>Paginación que no se traba</h3>
+            <p>Scroll infinito, botones “Cargar más” o páginas siguientes: detecta cuál usa el sitio y espera a que lleguen los resultados nuevos, no un tiempo fijo.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="icon">02</div>
+            <h3>Listas grandes sin colgarse</h3>
+            <p>Cada fila se guarda mientras scrapea, así no perdés lo que ya juntó. En Pro, las listas de miles de filas se exportan directo a tu disco, por partes.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="icon">03</div>
+            <h3>Te avisa si el sitio cambió</h3>
+            <p>Antes y después de cada corrida revisa que los datos sigan saliendo. Si una columna queda vacía, te avisa en vez de darte un CSV vacío en silencio.</p>
+          </article>
+          <article class="feature-card reveal">
+            <div class="icon">04</div>
+            <h3>Sin código y sin cuenta</h3>
+            <p>Elegís con clicks lo que querés y ves la vista previa al instante. Exportás a CSV, JSON o NDJSON sin registrarte.</p>
+          </article>
         </div>
       </section>
 
-      <section class="section proof-section">
-        <div class="proof-card reveal">
-          <div class="proof-copy">
-            <p class="eyebrow">Por qué confiar</p>
-            <h2>
-              Menos fricción, más resultado: empezar, revisar y exportar sin
-              perder tiempo.
-            </h2>
-            <p>
-              En lugar de luchar con selectores rotos o páginas que nunca
-              terminan de cargar, Sturdy Scraper te da un flujo más claro para
-              empezar rápido y obtener un CSV útil desde el primer intento, con
-              menos fricción y menos riesgo de perder filas por el camino.
-            </p>
-          </div>
-          <div class="proof-points" aria-label="Puntos de valor">
-            <div><strong>1</strong><span>flujo simple</span></div>
-            <div><strong>0</strong><span>backend para tus datos</span></div>
-            <div><strong>100%</strong><span>local-first</span></div>
-          </div>
+      <section id="privacidad" class="section privacy-section">
+        <div class="section-head reveal">
+          <p class="eyebrow">Privacidad</p>
+          <h2>Lo que scrapeás no sale de tu navegador.</h2>
+          <p class="section-intro">Al menos una extensión de scraping gratuita muy usada declara en su política que vende datos de navegación de quienes la usan. Esta no.</p>
         </div>
+        <ul class="facts reveal">
+            <li><span class="tick" aria-hidden="true">✓</span><div><b>Lo que scrapeás queda en tu compu</b><span>Las filas se guardan en el navegador y se exportan directo a tu disco.</span></div></li>
+            <li><span class="tick" aria-hidden="true">✓</span><div><b>Sin historial, sin analytics, sin publicidad</b><span>Solo lee la pestaña donde la abrís, cuando hacés click.</span></div></li>
+            <li><span class="tick" aria-hidden="true">✓</span><div><b>Una sola llamada de red, y solo en Pro</b><span>Validar la licencia con tu email y tu clave. Nada sobre las páginas que visitás.</span></div></li>
+            <li><span class="tick" aria-hidden="true">✓</span><div><b>Probado, no solo prometido</b><span>Scrapeando una tienda real: 636 requests de la página, 0 de la extensión.</span></div></li>
+        </ul>
+        <p class="facts-more reveal"><a href="/alternativa-instant-data-scraper">Qué dice la política de Instant Data Scraper</a> · <a href="/privacy">Nuestra política de privacidad</a></p>
       </section>
 
       <section id="pricing" class="section pricing-section">
@@ -629,7 +390,7 @@
             <p>Para trabajos reales con datasets grandes.</p>
             <ul>
               <li>Filas ilimitadas</li>
-              <li>Export streaming para 5.000+ filas</li>
+              <li>Export directo a disco para 5.000+ filas</li>
               <li>CSV, JSON y NDJSON</li>
               <li>Pago self-serve vía Paddle</li>
             </ul>
@@ -638,53 +399,6 @@
               <a class="button secondary" href="/checkout?plan=yearly">Comprar anual</a>
             </div>
           </article>
-        </div>
-      </section>
-
-      <section id="instalar" class="section waitlist">
-        <span id="waitlist" aria-hidden="true"></span>
-        <div class="waitlist-card reveal">
-          <div>
-            <p class="eyebrow">Gratis en Chrome Web Store</p>
-            <h2>Instalala y scrapeá tu primera página en dos minutos.</h2>
-            <p>
-              Sin cuenta ni tarjeta. El plan Free trae todas las funciones hasta 200 filas por scrape; pasás a
-              Pro solo si necesitás más.
-            </p>
-            <p class="contact-line">
-              ¿Dudas o un sitio que no anda?
-              <a href="mailto:support@sturdyscraper.com">support@sturdyscraper.com</a>
-            </p>
-          </div>
-          <div class="signup-form">
-            <a class="button primary" href="https://chromewebstore.google.com/detail/acpobeocodokdmfgbgakpmpabbhoekan?hl=es&utm_source=sturdyscraper.com&utm_medium=landing-es" rel="noopener">Agregar a Chrome — gratis</a>
-            <p class="form-status is-visible">Funciona en Chrome, Edge, Brave y cualquier navegador basado en Chromium.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="guias" class="section">
-        <div class="section-head reveal">
-          <p class="eyebrow">Guías</p>
-          <h2>Guías paso a paso para sacar datos de la web sin programar.</h2>
-        </div>
-        <div class="use-cases-grid">
-          <a class="use-case-card reveal" href="/guias/scrapear-scroll-infinito">
-            <h3>Scroll infinito</h3>
-            <p>Cómo sacar todos los resultados de una página que carga más al bajar, sin perder filas.</p>
-          </a>
-          <a class="use-case-card reveal" href="/guias/datos-de-una-web-a-excel">
-            <h3>De una web a Excel</h3>
-            <p>Listados, precios o catálogos a Excel o Google Sheets sin copiar y pegar.</p>
-          </a>
-          <a class="use-case-card reveal" href="/guias/monitorear-precios-competencia">
-            <h3>Monitorear precios</h3>
-            <p>Una planilla con los precios de la competencia que se actualiza sola.</p>
-          </a>
-          <a class="use-case-card reveal" href="/alternativa-instant-data-scraper">
-            <h3>Alternativa a Instant Data Scraper</h3>
-            <p>Qué cambia y cuándo conviene cada una.</p>
-          </a>
         </div>
       </section>
 
@@ -703,7 +417,7 @@
           <details>
             <summary>¿Sirve para sitios con scroll infinito?</summary>
             <p>
-              Sí. La extensión detecta scroll infinito y espera mutaciones reales del DOM, no un delay fijo elegido a mano.
+              Sí. La extensión detecta el scroll infinito y espera a que la página cargue los resultados nuevos, no un tiempo fijo elegido a mano.
             </p>
           </details>
           <details>
@@ -715,7 +429,7 @@
           <details>
             <summary>¿Qué pasa si cambia el HTML del sitio?</summary>
             <p>
-              El health check compara match rates contra una baseline. Si el selector se rompe, avisa antes de correr o al finalizar el job.
+              El chequeo de salud compara cuántos elementos encuentra cada selector con la última corrida que salió bien. Si uno se rompe, te avisa antes de correr o al terminar.
             </p>
           </details>
           <details>
@@ -744,6 +458,53 @@
           </details>
         </div>
       </section>
+
+      <section id="guias" class="section">
+        <div class="section-head reveal">
+          <p class="eyebrow">Guías</p>
+          <h2>Guías paso a paso para sacar datos de la web sin programar.</h2>
+        </div>
+        <div class="use-cases-grid">
+          <a class="use-case-card reveal" href="/guias/scrapear-scroll-infinito">
+            <h3>Scroll infinito</h3>
+            <p>Cómo sacar todos los resultados de una página que carga más al bajar, sin perder filas.</p>
+          </a>
+          <a class="use-case-card reveal" href="/guias/datos-de-una-web-a-excel">
+            <h3>De una web a Excel</h3>
+            <p>Listados, precios o catálogos a Excel o Google Sheets sin copiar y pegar.</p>
+          </a>
+          <a class="use-case-card reveal" href="/guias/monitorear-precios-competencia">
+            <h3>Monitorear precios</h3>
+            <p>Una planilla con los precios de la competencia que se actualiza sola.</p>
+          </a>
+          <a class="use-case-card reveal" href="/alternativa-instant-data-scraper">
+            <h3>Alternativa a Instant Data Scraper</h3>
+            <p>Qué cambia y cuándo conviene cada una.</p>
+          </a>
+        </div>
+      </section>
+
+      <section id="instalar" class="section waitlist">
+        <span id="waitlist" aria-hidden="true"></span>
+        <div class="waitlist-card reveal">
+          <div>
+            <p class="eyebrow">Gratis en Chrome Web Store</p>
+            <h2>Instalala y scrapeá tu primera página en dos minutos.</h2>
+            <p>
+              Sin cuenta ni tarjeta. El plan Free trae todas las funciones hasta 200 filas por scrape; pasás a
+              Pro solo si necesitás más.
+            </p>
+            <p class="contact-line">
+              ¿Dudas o un sitio que no anda?
+              <a href="mailto:support@sturdyscraper.com">support@sturdyscraper.com</a>
+            </p>
+          </div>
+          <div class="signup-form">
+            <a class="button primary" href="https://chromewebstore.google.com/detail/acpobeocodokdmfgbgakpmpabbhoekan?hl=es&utm_source=sturdyscraper.com&utm_medium=landing-es" rel="noopener">Agregar a Chrome — gratis</a>
+            <p class="form-status is-visible">Funciona en Chrome, Edge, Brave y cualquier navegador basado en Chromium.</p>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
@@ -769,6 +530,7 @@
       </nav>
     </footer>
 
-    <script src="/script.js?v=20261203a"></script>
+    <script src="/script.js?v=20261203c"></script>
+    <script src="/play-demo.js?v=20261203b" defer></script>
   </body>
 </html>

@@ -124,8 +124,11 @@ steps.forEach((button) => {
 });
 
 let autoStep = 0;
-startDemoRotation();
-setDemoStep(0);
+// la demo animada con pasos solo existe en páginas que todavía la tienen
+if (steps.length) {
+  startDemoRotation();
+  setDemoStep(0);
+}
 
 const WAITLIST_ENDPOINT = "https://sturdy-scraper-license-worker.martiniseba78.workers.dev/waitlist";
 const waitlistForm = document.querySelector("#waitlist-form");
@@ -213,22 +216,41 @@ waitlistResetButton?.addEventListener("click", () => {
   waitlistForm.email.focus();
 });
 
-// Hero: video real del producto. Se carga y reproduce solo cuando está en pantalla (preload="none" hasta entonces)
-// y se pausa al salir. Con "menos movimiento" no arranca solo: se le dan controles para reproducirlo a mano.
-const heroVideo = document.querySelector("[data-hero-video]");
-if (heroVideo) {
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (reduce.matches) {
-    heroVideo.controls = true;
-  } else {
-    new IntersectionObserver(
+// Videos que arrancan solos (hero y "Así funciona"): mudos, se cargan recién cuando entran en pantalla
+// (preload="none" hasta entonces) y se pausan al salir. Con "menos movimiento" no arrancan solos: quedan con
+// controles para darles play a mano. El póster de los que están más abajo se asigna al acercarse (data-poster):
+// no se usa loading="lazy" en <video> porque con eso Chromium no llegaba a bajar el póster asignado después.
+const autoVideos = document.querySelectorAll("video[data-hero-video], video[data-autoplay]");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const lazyPosters = document.querySelectorAll("video[data-poster]");
+if ("IntersectionObserver" in window) {
+  const posterObserver = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.poster = entry.target.dataset.poster;
+        posterObserver.unobserve(entry.target);
+      }
+    },
+    { rootMargin: "600px 0px" },
+  );
+  lazyPosters.forEach((v) => posterObserver.observe(v));
+  if (!reduceMotion.matches) {
+    const playObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) heroVideo.play().catch(() => (heroVideo.controls = true));
-          else heroVideo.pause();
+          const v = entry.target;
+          if (entry.isIntersecting) v.play().catch(() => (v.controls = true));
+          else v.pause();
         }
       },
-      { threshold: 0.25 },
-    ).observe(heroVideo);
+      { threshold: 0.35 },
+    );
+    autoVideos.forEach((v) => playObserver.observe(v));
+  } else {
+    autoVideos.forEach((v) => (v.controls = true));
   }
+} else {
+  lazyPosters.forEach((v) => (v.poster = v.dataset.poster));
+  autoVideos.forEach((v) => (v.controls = true));
 }
