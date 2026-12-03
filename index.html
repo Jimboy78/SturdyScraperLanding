@@ -50,8 +50,9 @@
     />
     <link rel="icon" href="./favicon.png" sizes="32x32" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <link rel="preload" href="/styles.css?v=20260917c" as="style" />
-    <link rel="stylesheet" href="/styles.css?v=20260917c" />
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="preload" href="/styles.css?v=20261203a" as="style" />
+    <link rel="stylesheet" href="/styles.css?v=20261203a" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -201,7 +202,7 @@
           <div class="data-stream stream-c"></div>
         </div>
 
-        <div class="hero-copy reveal">
+        <div class="hero-copy">
           <p class="eyebrow">
             Chrome extension · alternativa a Web Scraper / Data Miner
           </p>
@@ -238,45 +239,14 @@
           <div class="browser-shell">
             <div class="browser-top">
               <span></span><span></span><span></span>
-              <div class="url-bar">products.example.com/laptops</div>
+              <div class="url-bar">tecnoshop.example/notebooks</div>
             </div>
-            <div class="product-demo">
-              <div class="cards-stage">
-                <article class="demo-card active">
-                  <span class="selector-ring"></span>
-                  <strong>ThinkPad Carbon</strong>
-                  <small>$1,249 · 4.8</small>
-                </article>
-                <article class="demo-card">
-                  <strong>UltraBook Air</strong>
-                  <small>$980 · 4.6</small>
-                </article>
-                <article class="demo-card">
-                  <strong>Creator Pro 14</strong>
-                  <small>$1,520 · 4.7</small>
-                </article>
-                <article class="demo-card">
-                  <strong>TravelMate X</strong>
-                  <small>$790 · 4.3</small>
-                </article>
+            <div class="hero-video">
+                <video data-hero-video muted loop playsinline preload="none" width="960" height="600"
+                  poster="/video/hero-es-poster.webp" aria-label="Sturdy Scraper en una tienda de prueba: un click detecta todos los productos, campos, paginación y export">
+                  <source src="/video/hero-es.mp4" type="video/mp4" />
+                </video>
               </div>
-              <aside class="sidepanel-mock">
-                <div class="panel-head">
-                  <span class="status-dot"></span>
-                  <strong>Scraping</strong>
-                </div>
-                <div class="metric">
-                  <span>Filas</span>
-                  <b data-count-to="5000">0</b>
-                </div>
-                <div class="progress"><span></span></div>
-                <ul>
-                  <li><span></span> Selector sano</li>
-                  <li><span></span> Scroll infinito detectado</li>
-                  <li><span></span> CSV listo para exportar</li>
-                </ul>
-              </aside>
-            </div>
           </div>
         </div>
       </section>
@@ -799,6 +769,6 @@
       </nav>
     </footer>
 
-    <script src="/script.js?v=20260917c"></script>
+    <script src="/script.js?v=20261203a"></script>
   </body>
 </html>

@@ -212,3 +212,23 @@ waitlistResetButton?.addEventListener("click", () => {
   waitlistFields.hidden = false;
   waitlistForm.email.focus();
 });
+
+// Hero: video real del producto. Se carga y reproduce solo cuando está en pantalla (preload="none" hasta entonces)
+// y se pausa al salir. Con "menos movimiento" no arranca solo: se le dan controles para reproducirlo a mano.
+const heroVideo = document.querySelector("[data-hero-video]");
+if (heroVideo) {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reduce.matches) {
+    heroVideo.controls = true;
+  } else {
+    new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) heroVideo.play().catch(() => (heroVideo.controls = true));
+          else heroVideo.pause();
+        }
+      },
+      { threshold: 0.25 },
+    ).observe(heroVideo);
+  }
+}
